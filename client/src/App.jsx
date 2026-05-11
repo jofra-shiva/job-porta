@@ -10,6 +10,8 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import ApplicantDashboard from './pages/ApplicantDashboard';
+import ViewApplicants from './pages/ViewApplicants';
+import Profile from './pages/Profile';
 
 const ProtectedRoute = ({ children, role }) => {
   const { user, loading } = useAuth();
@@ -36,10 +38,21 @@ function AppContent() {
               <RecruiterDashboard />
             </ProtectedRoute>
           } />
+
+          <Route path="/applicants/:jobId" element={
+            <ProtectedRoute role="recruiter">
+              <ViewApplicants />
+            </ProtectedRoute>
+          } />
           
           <Route path="/applicant-dashboard" element={
             <ProtectedRoute role="applicant">
               <ApplicantDashboard />
+            </ProtectedRoute>
+          } />
+          <Route path="/profile" element={
+            <ProtectedRoute>
+              <Profile />
             </ProtectedRoute>
           } />
         </Routes>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { Plus, Users, Briefcase, Trash2, Edit3, X, Loader2, AlertCircle } from 'lucide-react';
@@ -120,10 +121,13 @@ const RecruiterDashboard = () => {
                 </div>
                 
                 <div className="pt-4 border-t border-slate-50 flex justify-between items-center">
-                  <div className="flex items-center gap-2 text-primary-600 font-bold">
-                    <Users size={18} />
+                  <Link 
+                    to={`/applicants/${job._id}`}
+                    className="flex items-center gap-2 text-primary-600 font-bold hover:text-primary-700 transition-colors cursor-pointer group/link"
+                  >
+                    <Users size={18} className="group-hover/link:scale-110 transition-transform" />
                     <span>{job.applicationsCount} Applicants</span>
-                  </div>
+                  </Link>
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active</span>
                 </div>
               </div>

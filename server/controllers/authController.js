@@ -52,3 +52,33 @@ exports.getProfile = async (req, res) => {
     res.status(404).json({ message: 'User not found' });
   }
 };
+
+exports.updateProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+
+    user.name = req.body.name || user.name;
+    if (req.body.profile || req.body.bio || req.body.skills || req.body.experience || req.body.companyName || req.body.website) {
+      user.profile = {
+        bio: req.body.bio ?? user.profile?.bio,
+        skills: req.body.skills ?? user.profile?.skills,
+        experience: req.body.experience ?? user.profile?.experience,
+        companyName: req.body.companyName ?? user.profile?.companyName,
+        website: req.body.website ?? user.profile?.website,
+      };
+    }
+
+    const updatedUser = await user.save();
+    res.json({
+      _id: updatedUser._id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+      role: updatedUser.role,
+      profile: updatedUser.profile,
+      token: generateToken(updatedUser._id)
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

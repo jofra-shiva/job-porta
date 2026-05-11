@@ -36,15 +36,15 @@ const Navbar = () => {
                 ) : (
                   <Link to="/applicant-dashboard" className="btn btn-outline py-2">My Applications</Link>
                 )}
-                <div className="flex items-center space-x-2 pl-4 border-l border-slate-200">
-                  <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-primary-600">
+                <Link to="/profile" className="flex items-center space-x-2 pl-4 border-l border-slate-200 group">
+                  <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-primary-600 group-hover:bg-primary-600 group-hover:text-white transition-all">
                     <User size={18} />
                   </div>
-                  <span className="text-sm font-semibold text-slate-700">{user.name}</span>
-                  <button onClick={handleLogout} className="text-slate-400 hover:text-red-500 transition-colors">
-                    <LogOut size={18} />
-                  </button>
-                </div>
+                  <span className="text-sm font-semibold text-slate-700 group-hover:text-primary-600 transition-colors">{user.name}</span>
+                </Link>
+                <button onClick={handleLogout} className="text-slate-400 hover:text-red-500 transition-colors">
+                  <LogOut size={18} />
+                </button>
               </div>
             ) : (
               <div className="flex items-center space-x-4">
